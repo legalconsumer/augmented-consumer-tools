@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscription Register & Audit Tool — The Augmented Consumer</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --brand-accent: #ff6719;
+    --brand-bg: #fff7ed;
+    --brand-border: #fed7aa;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --info: #0284c7;
+    --info-bg: #e0f2fe;
+    --neutral-bg: #f1f5f9;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --sticky-col-width: 175px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px 16px 64px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .brand-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--brand-bg);
+    border: 1px solid var(--brand-border);
+    color: #9a3412;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .brand-banner:hover {
+    background: #ffedd5;
+    border-color: #fdba74;
+  }
+
+  .brand-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand-accent);
+    display: inline-block;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    color: var(--text);
+    font-size: 0.94rem;
+    font-weight: 500;
+    margin-top: 3px;
+  }
+
+  .subtitle a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(37, 99, 235, 0.3);
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .subtitle a:hover {
+    color: var(--primary-hover);
+    border-bottom-color: var(--primary-hover);
+  }
+
+  .sub-meta {
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    margin-top: 3px;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  button:hover {
+    background: #f1f5f9;
+  }
+
+  button.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  button.primary:hover {
+    background: var(--primary-hover);
+  }
+
+  button.accent-download {
+    background: #f0fdf4;
+    color: #15803d;
+    border-color: #bbf7d0;
+  }
+
+  button.accent-download:hover {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+
+  button.danger-outline {
+    color: var(--danger);
+    border-color: #fecaca;
+  }
+
+  button.danger-outline:hover {
+    background: var(--danger-bg);
+  }
+
+  /* Summary Cards */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .card-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .card.savings .card-value {
+    color: var(--success);
+  }
+
+  .card.audit .card-value {
+    color: var(--warning);
+  }
+
+  /* Collapsible Form Panel */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+
+  .panel-toggle-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    color: var(--text);
+  }
+
+  .panel-toggle-btn:hover {
+    background: transparent;
+  }
+
+  .panel-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .panel-toggle-btn h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .collapse-hint {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .chevron {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+  }
+
+  .panel.is-collapsed .chevron {
+    transform: rotate(-90deg);
+  }
+
+  .panel-body {
+    margin-top: 16px;
+  }
+
+  .panel.is-collapsed .panel-body {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    :root {
+      --sticky-col-width: 136px;
+    }
+
+    body {
+      padding: 16px 12px 56px;
+    }
+
+    .panel {
+      padding: 16px;
+    }
+
+    .panel.mobile-collapsible:not(.force-open) .panel-body {
+      display: none;
+    }
+
+    .panel.mobile-collapsible:not(.force-open) .chevron {
+      transform: rotate(-90deg);
+    }
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-group.wide {
+    grid-column: span 2;
+  }
+
+  @media (max-width: 600px) {
+    .form-group.wide {
+      grid-column: span 1;
+    }
+  }
+
+  label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  input, select {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  .form-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* Filters */
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .pill.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  .search-input {
+    min-width: 220px;
+  }
+
+  /* Table with Sticky First Column */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  th {
+    background: #f8fafc;
+    padding: 11px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  th.sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  th.sortable:hover {
+    background-color: #eef2f6;
+    color: var(--text);
+  }
+
+  th.sortable.active-sort {
+    color: var(--primary);
+    background-color: #eff6ff;
+  }
+
+  .sort-indicator {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 0.72rem;
+    opacity: 0.45;
+  }
+
+  th.sortable.active-sort .sort-indicator {
+    opacity: 1;
+    color: var(--primary);
+  }
+
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    background: var(--surface);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background-color: #f8fafc;
+  }
+
+  /* First Column Pinning & Width Cap */
+  th.sticky-col,
+  td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: var(--sticky-col-width);
+    max-width: var(--sticky-col-width);
+    width: var(--sticky-col-width);
+    border-right: 1px solid var(--border);
+    box-shadow: 3px 0 6px -2px rgba(15, 23, 42, 0.08);
+  }
+
+  th.sticky-col {
+    z-index: 3;
+    background: #f8fafc;
+    white-space: normal;
+  }
+
+  th.sticky-col.sortable:hover {
+    background-color: #eef2f6;
+  }
+
+  th.sticky-col.sortable.active-sort {
+    background-color: #eff6ff;
+  }
+
+  td.sticky-col {
+    background: var(--surface);
+  }
+
+  tr:hover td.sticky-col {
+    background-color: #f8fafc;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .service-title {
+    font-weight: 600;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+
+  .service-cat {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    margin-top: 2px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .badge-keep { background: var(--success-bg); color: var(--success); }
+  .badge-audit { background: var(--warning-bg); color: var(--warning); }
+  .badge-cancel { background: var(--danger-bg); color: var(--danger); }
+  .badge-trial { background: var(--info-bg); color: var(--info); }
+  .badge-verified { background: var(--neutral-bg); color: var(--text-muted); }
+
+  .notes-text {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    max-width: 240px;
+  }
+
+  .row-actions {
+    display: flex;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .btn-sm {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+  }
+
+  .safeguards-bar {
+    margin-top: 24px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    font-size: 0.86rem;
+    color: #1e3a8a;
+  }
+
+  .safeguards-bar strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+
+  .safeguards-bar ul {
+    margin-left: 18px;
+  }
+
+  .safeguards-bar li {
+    margin-bottom: 4px;
+  }
+
+  footer.brand-footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+  }
+
+  footer.brand-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  footer.brand-footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <a class="brand-banner" href="https://legalconsumer.substack.com/p/toc-the-augmented-consumer-how-ai?r=57gb69" target="_blank" rel="noopener noreferrer">
+        <span class="brand-dot"></span>
+        <span>THE AUGMENTED CONSUMER &bull; SUBSTACK &nearr;</span>
+      </a>
+      <h1>Subscription Register &amp; Audit Tool</h1>
+      <p class="subtitle">An app based on Chapter 10 of <a href="https://legalconsumer.substack.com/p/toc-the-augmented-consumer-how-ai?r=57gb69" target="_blank" rel="noopener noreferrer">&ldquo;The Augmented Consumer&rdquo; on Substack</a> (View Table of Contents)</p>
+      <p class="sub-meta">Stored locally in your browser &bull; Standardized monthly &amp; annual portfolio tracking</p>
+    </div>
+    <div class="header-actions">
+      <button class="accent-download" onclick="downloadOfflineCopy()" title="Save a standalone offline HTML copy of this app">Download Offline Copy</button>
+      <button onclick="exportCSV()" title="Download your register as a CSV file">Export CSV</button>
+      <button onclick="document.getElementById('csvInput').click()" title="Import rows from a CSV file">Import CSV</button>
+      <input type="file" id="csvInput" accept=".csv" style="display:none" onchange="importCSV(event)">
+      <button onclick="loadSampleData()" title="Restore sample rows if list is empty">Load Samples</button>
+    </div>
+  </header>
+
+  <!-- KPI Summary Cards -->
+  <section class="summary-grid">
+    <div class="card">
+      <div class="card-label">Active Monthly Spend</div>
+      <div class="card-value" id="kpiMonthly">$0.00</div>
+      <div class="card-sub" id="kpiActiveCount">0 active subscriptions</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Active Annual Spend</div>
+      <div class="card-value" id="kpiAnnual">$0.00</div>
+      <div class="card-sub">Includes Keep &amp; Audit items</div>
+    </div>
+    <div class="card savings">
+      <div class="card-label">Potential Annual Savings</div>
+      <div class="card-value" id="kpiSavings">$0.00</div>
+      <div class="card-sub" id="kpiCancelCount">0 queued to cancel</div>
+    </div>
+    <div class="card audit">
+      <div class="card-label">Action Needed (Audit / Trials)</div>
+      <div class="card-value" id="kpiActionCount">0</div>
+      <div class="card-sub">Items flagged for review or trial cutoff</div>
+    </div>
+  </section>
+
+  <!-- Collapsible Add / Edit Subscription Form -->
+  <section class="panel mobile-collapsible" id="formPanel">
+    <div class="panel-header" style="margin-bottom:0;">
+      <button type="button" class="panel-toggle-btn" id="panelToggleBtn" onclick="toggleFormPanel()" aria-expanded="true" aria-controls="formPanelBody">
+        <span class="panel-toggle-left">
+          <h2 id="formTitle">Add Subscription</h2>
+          <span class="collapse-hint" id="collapseHint">Tap to collapse or expand form</span>
+        </span>
+        <span class="chevron" id="panelChevron">&#9660;</span>
+      </button>
+    </div>
+    <div class="panel-body" id="formPanelBody">
+      <form id="subForm" onsubmit="handleFormSubmit(event)">
+        <input type="hidden" id="editId" value="">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="serviceName">Service Name *</label>
+            <input type="text" id="serviceName" placeholder="e.g., Netflix, Adobe CC" required>
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <input type="text" id="category" placeholder="e.g., Streaming, Software" list="catSuggestions">
+            <datalist id="catSuggestions">
+              <option value="Streaming">
+              <option value="Software">
+              <option value="News &amp; Media">
+              <option value="Cloud &amp; Storage">
+              <option value="Fitness &amp; Health">
+              <option value="Utilities &amp; Telecom">
+              <option value="Productivity">
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="billingCycle">Billing Cycle *</label>
+            <select id="billingCycle" onchange="syncCostHint()">
+              <option value="Monthly">Monthly</option>
+              <option value="Annual">Annual</option>
+              <option value="Trial">Free Trial (Converts Soon)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="costAmount" id="costLabel">Billed Amount ($) *</label>
+            <input type="number" id="costAmount" step="0.01" min="0" placeholder="15.49" required>
+          </div>
+          <div class="form-group">
+            <label for="nextBilling">Next Billing / Cutoff Date</label>
+            <input type="text" id="nextBilling" placeholder="e.g., 15th of month or 2026-12-15">
+          </div>
+          <div class="form-group">
+            <label for="paymentMethod">Payment Method</label>
+            <input type="text" id="paymentMethod" placeholder="e.g., Dedicated Sub Card, Virtual Card">
+          </div>
+          <div class="form-group">
+            <label for="cancellationProcess">Cancellation Process</label>
+            <input type="text" id="cancellationProcess" placeholder="e.g., Online > Account > Cancel">
+          </div>
+          <div class="form-group">
+            <label for="lastUsed">Last Used</label>
+            <input type="text" id="lastUsed" placeholder="e.g., Yesterday, 3 months ago">
+          </div>
+          <div class="form-group">
+            <label for="status">Status / Decision *</label>
+            <select id="status">
+              <option value="Keep - Active">Keep - Active</option>
+              <option value="Audit / Negotiate">Audit / Negotiate</option>
+              <option value="Cancel Immediately">Cancel Immediately</option>
+              <option value="Trial - Alert Set">Trial - Alert Set</option>
+              <option value="Canceled - Verify">Canceled - Verify</option>
+            </select>
+          </div>
+          <div class="form-group wide">
+            <label for="notes">Notes, Confirmation # &amp; Retention Strategy</label>
+            <input type="text" id="notes" placeholder="Paste cancellation confirmation # or reminder strategy">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary" id="submitBtn">Add to Register</button>
+          <button type="button" id="cancelEditBtn" style="display:none" onclick="resetForm()">Cancel Edit</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Filter & Register Table -->
+  <section>
+    <div class="controls-bar">
+      <div class="filter-pills" id="filterPills">
+        <button class="pill active" data-filter="ALL" onclick="setFilter('ALL', this)">All</button>
+        <button class="pill" data-filter="Keep - Active" onclick="setFilter('Keep - Active', this)">Keep</button>
+        <button class="pill" data-filter="Audit / Negotiate" onclick="setFilter('Audit / Negotiate', this)">Audit / Negotiate</button>
+        <button class="pill" data-filter="Cancel Immediately" onclick="setFilter('Cancel Immediately', this)">Cancel Queue</button>
+        <button class="pill" data-filter="Trial - Alert Set" onclick="setFilter('Trial - Alert Set', this)">Trials</button>
+        <button class="pill" data-filter="Canceled - Verify" onclick="setFilter('Canceled - Verify', this)">Verify Canceled</button>
+      </div>
+      <input type="search" id="searchInput" class="search-input" placeholder="Search service, card, or notes..." oninput="renderTable()">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="sticky-col sortable" data-sort="serviceName" onclick="toggleSort('serviceName')" title="Sort A–Z or Z–A by Service Name">
+              Service &amp; Category <span class="sort-indicator">&#8597;</span>
+            </th>
+            <th class="sortable" data-sort="billingCycle" onclick="toggleSort('billingCycle')" title="Sort A–Z or Z–A by Billing Cycle">
+              Cycle <span class="sort-indicator">&#8597;</span>
+            </th>
+            <th class="num sortable" data-sort="monthly" onclick="toggleSort('monthly')" title="Sort by Monthly Equivalent">
+              Monthly Eq. <span class="sort-indicator">&#8597;</span>
+            </th>
+            <th class="num sortable" data-sort="annual" onclick="toggleSort('annual')" title="Sort by Annual Equivalent">
+              Annual Eq. <span class="sort-indicator">&#8597;</span>
+            </th>
+            <th class="sortable" data-sort="nextBilling" onclick="toggleSort('nextBilling')" title="Sort A–Z or Z–A by Next Date">
+              Next Date <span class="sort-indicator">&#8597;</span>
+            </th>
+            <th class="sortable" data-sort="paymentMethod" onclick="toggleSort('paymentMethod')" title="Sort A–Z or Z–A by Payment Method">
+              Payment Method <span class="sort-indicator">&#8597;</span>
+            </th>
+            <th class="sortable" data-sort="cancellationProcess" onclick="toggleSort('cancellationProcess')" title="Sort A–Z or Z–A by Cancellation Process">
+              Cancellation &amp; Last Used <span class="sort-indicator">&#8597;</span>
+            </th>
+            <th class="sortable" data-sort="status" onclick="toggleSort('status')" title="Sort A–Z or Z–A by Status">
+              Status <span class="sort-indicator">&#8597;</span>
+            </th>
+            <th class="sortable" data-sort="notes" onclick="toggleSort('notes')" title="Sort A–Z or Z–A by Notes">
+              Notes / Confirmation # <span class="sort-indicator">&#8597;</span>
+            </th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="registerBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="safeguards-bar">
+    <strong>Operational Safeguards &mdash; Chapter 10: The Subscription Trap</strong>
+    <ul>
+      <li><strong>Card Consolidation:</strong> Migrate every <em>Keep - Active</em> subscription onto one dedicated credit card so your monthly statement mirrors this register.</li>
+      <li><strong>Trial Isolation:</strong> Put every free trial on a virtual card with a $1 spending limit and set a calendar alert 48 hours before conversion.</li>
+      <li><strong>Cancellation Proof:</strong> When canceling, switch status to <em>Canceled - Verify</em> and paste the confirmation number in Notes until your next statement confirms $0 billed.</li>
+    </ul>
+  </aside>
+
+  <footer class="brand-footer">
+    <div>Based on <strong>Chapter 10: The Subscription Trap</strong> from <a href="https://legalconsumer.substack.com/p/toc-the-augmented-consumer-how-ai?r=57gb69" target="_blank" rel="noopener noreferrer"><em>The Augmented Consumer</em> on Substack (Table of Contents)</a>.</div>
+    <div>100% private &mdash; all entries remain in your browser&rsquo;s local storage.</div>
+  </footer>
+</div>
+
+<script>
+  const STORAGE_KEY = 'chapter10_subscription_register_v1';
+  let currentFilter = 'ALL';
+  let sortState = { column: null, direction: 'asc' };
+
+  const SAMPLE_DATA = [
+    {
+      id: 'sample-1',
+      serviceName: 'Netflix',
+      category: 'Streaming',
+      billingCycle: 'Monthly',
+      billedAmount: 15.49,
+      nextBilling: '15th of month',
+      paymentMethod: 'Dedicated Sub Card',
+      cancellationProcess: 'Online (Account > Cancel)',
+      lastUsed: 'Yesterday',
+      status: 'Keep - Active',
+      notes: 'Evaluate price hike in 6 months'
+    },
+    {
+      id: 'sample-2',
+      serviceName: 'Adobe Creative Cloud',
+      category: 'Software',
+      billingCycle: 'Annual',
+      billedAmount: 659.88,
+      nextBilling: '2026-11-15',
+      paymentMethod: 'Dedicated Sub Card',
+      cancellationProcess: 'Online (Retention flow - watch early fee)',
+      lastUsed: '3 months ago',
+      status: 'Audit / Negotiate',
+      notes: 'Set calendar reminder 30 days prior; ask for retention discount'
+    },
+    {
+      id: 'sample-3',
+      serviceName: 'SiriusXM',
+      category: 'Audio',
+      billingCycle: 'Monthly',
+      billedAmount: 24.99,
+      nextBilling: '3rd of month',
+      paymentMethod: 'Old Credit Card',
+      cancellationProcess: 'Phone call / Chat required',
+      lastUsed: 'Never (sold car)',
+      status: 'Cancel Immediately',
+      notes: 'Document confirmation # and check next statement'
+    },
+    {
+      id: 'sample-4',
+      serviceName: 'Free Trial Service',
+      category: 'Productivity',
+      billingCycle: 'Trial',
+      billedAmount: 119.88,
+      nextBilling: '2026-12-14',
+      paymentMethod: 'Virtual Card ($1 limit)',
+      cancellationProcess: 'Online (Settings > Billing)',
+      lastUsed: 'Today',
+      status: 'Trial - Alert Set',
+      notes: 'Converts to $119.88/yr; alert set 2 days before cutoff'
+    }
+  ];
+
+  function isMobileViewport() {
+    return window.matchMedia('(max-width: 768px)').matches;
+  }
+
+  function isPanelExpanded() {
+    const panel = document.getElementById('formPanel');
+    if (isMobileViewport()) {
+      return panel.classList.contains('force-open');
+    }
+    return !panel.classList.contains('is-collapsed');
+  }
+
+  function setPanelExpanded(expand) {
+    const panel = document.getElementById('formPanel');
+    const btn = document.getElementById('panelToggleBtn');
+    const hint = document.getElementById('collapseHint');
+
+    if (isMobileViewport()) {
+      panel.classList.remove('is-collapsed');
+      panel.classList.toggle('force-open', expand);
+    } else {
+      panel.classList.remove('force-open');
+      panel.classList.toggle('is-collapsed', !expand);
+    }
+
+    btn.setAttribute('aria-expanded', expand ? 'true' : 'false');
+    hint.textContent = expand ? 'Click to collapse form' : 'Click to expand form';
+  }
+
+  function toggleFormPanel() {
+    setPanelExpanded(!isPanelExpanded());
+  }
+
+  function getItems() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      return JSON.parse(raw);
+    } catch (e) {
+      console.error('Failed to read localStorage:', e);
+      return [];
+    }
+  }
+
+  function saveItems(items) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    renderAll();
+  }
+
+  function init() {
+    setPanelExpanded(!isMobileViewport());
+    window.addEventListener('resize', () => {
+      setPanelExpanded(isPanelExpanded());
+    });
+
+    if (localStorage.getItem(STORAGE_KEY) === null) {
+      saveItems(SAMPLE_DATA);
+    } else {
+      renderAll();
+    }
+  }
+
+  function downloadOfflineCopy() {
+    const htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'subscription-tracker-offline.html';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  function loadSampleData() {
+    const existing = getItems();
+    if (existing.length > 0 && !confirm('Append sample subscriptions to your current list?')) {
+      return;
+    }
+    const copies = SAMPLE_DATA.map((item, idx) => ({
+      ...item,
+      id: 'sample-' + Date.now() + '-' + idx
+    }));
+    saveItems([...existing, ...copies]);
+  }
+
+  function computeMonthlyAndAnnual(item) {
+    const amt = parseFloat(item.billedAmount) || 0;
+    if (item.billingCycle === 'Monthly') {
+      return { monthly: amt, annual: amt * 12 };
+    }
+    return { monthly: amt / 12, annual: amt };
+  }
+
+  function formatMoney(val) {
+    return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function updateKPIs(items) {
+    let activeMonthly = 0;
+    let activeAnnual = 0;
+    let activeCount = 0;
+    let savingsAnnual = 0;
+    let cancelCount = 0;
+    let actionCount = 0;
+
+    items.forEach(item => {
+      const { monthly, annual } = computeMonthlyAndAnnual(item);
+      if (item.status === 'Keep - Active' || item.status === 'Audit / Negotiate') {
+        activeMonthly += monthly;
+        activeAnnual += annual;
+        activeCount++;
+      }
+      if (item.status === 'Cancel Immediately') {
+        savingsAnnual += annual;
+        cancelCount++;
+      }
+      if (item.status === 'Audit / Negotiate' || item.status === 'Trial - Alert Set' || item.status === 'Cancel Immediately') {
+        actionCount++;
+      }
+    });
+
+    document.getElementById('kpiMonthly').textContent = formatMoney(activeMonthly);
+    document.getElementById('kpiAnnual').textContent = formatMoney(activeAnnual);
+    document.getElementById('kpiActiveCount').textContent = `${activeCount} active subscription${activeCount === 1 ? '' : 's'}`;
+    document.getElementById('kpiSavings').textContent = formatMoney(savingsAnnual);
+    document.getElementById('kpiCancelCount').textContent = `${cancelCount} queued to cancel`;
+    document.getElementById('kpiActionCount').textContent = actionCount;
+  }
+
+  function statusBadgeClass(status) {
+    if (status.startsWith('Keep')) return 'badge-keep';
+    if (status.startsWith('Audit')) return 'badge-audit';
+    if (status === 'Cancel Immediately') return 'badge-cancel';
+    if (status.startsWith('Trial')) return 'badge-trial';
+    return 'badge-verified';
+  }
+
+  function escapeHTML(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function toggleSort(column) {
+    if (sortState.column === column) {
+      sortState.direction = sortState.direction === 'asc' ? 'desc' : 'asc';
+    } else {
+      sortState.column = column;
+      sortState.direction = 'asc';
+    }
+    updateSortHeaders();
+    renderTable();
+  }
+
+  function updateSortHeaders() {
+    document.querySelectorAll('th.sortable').forEach(th => {
+      const col = th.getAttribute('data-sort');
+      const indicator = th.querySelector('.sort-indicator');
+      if (col === sortState.column) {
+        th.classList.add('active-sort');
+        indicator.innerHTML = sortState.direction === 'asc' ? '&#9650;' : '&#9660;';
+      } else {
+        th.classList.remove('active-sort');
+        indicator.innerHTML = '&#8597;';
+      }
+    });
+  }
+
+  function sortItems(items) {
+    if (!sortState.column) return items;
+    const col = sortState.column;
+    const dir = sortState.direction === 'asc' ? 1 : -1;
+
+    return [...items].sort((a, b) => {
+      if (col === 'monthly' || col === 'annual') {
+        const valA = computeMonthlyAndAnnual(a)[col];
+        const valB = computeMonthlyAndAnnual(b)[col];
+        return (valA - valB) * dir;
+      }
+
+      const strA = String(a[col] || '').trim();
+      const strB = String(b[col] || '').trim();
+
+      if (!strA && !strB) return 0;
+      if (!strA) return 1;
+      if (!strB) return -1;
+
+      return strA.localeCompare(strB, undefined, { numeric: true, sensitivity: 'base' }) * dir;
+    });
+  }
+
+  function renderTable() {
+    const items = getItems();
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    const tbody = document.getElementById('registerBody');
+
+    const filtered = items.filter(item => {
+      const matchesStatus = currentFilter === 'ALL' || item.status === currentFilter;
+      const matchesQuery = !query || [
+        item.serviceName,
+        item.category,
+        item.paymentMethod,
+        item.notes,
+        item.cancellationProcess,
+        item.nextBilling,
+        item.lastUsed
+      ].some(field => (field || '').toLowerCase().includes(query));
+      return matchesStatus && matchesQuery;
+    });
+
+    const sorted = sortItems(filtered);
+
+    if (sorted.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="10" class="empty-state">No subscriptions match the current filter. Add one above or clear your search.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = sorted.map(item => {
+      const { monthly, annual } = computeMonthlyAndAnnual(item);
+      const cycleText = item.billingCycle === 'Trial' ? 'Trial (Post-Trial)' : item.billingCycle;
+      return `
+        <tr>
+          <td class="sticky-col">
+            <div class="service-title">${escapeHTML(item.serviceName)}</div>
+            <div class="service-cat">${escapeHTML(item.category || 'Uncategorized')}</div>
+          </td>
+          <td>${escapeHTML(cycleText)}</td>
+          <td class="num">${formatMoney(monthly)}</td>
+          <td class="num"><strong>${formatMoney(annual)}</strong></td>
+          <td>${escapeHTML(item.nextBilling || '—')}</td>
+          <td>${escapeHTML(item.paymentMethod || '—')}</td>
+          <td>
+            <div>${escapeHTML(item.cancellationProcess || '—')}</div>
+            <div class="service-cat">Used: ${escapeHTML(item.lastUsed || 'Unknown')}</div>
+          </td>
+          <td><span class="badge ${statusBadgeClass(item.status)}">${escapeHTML(item.status)}</span></td>
+          <td class="notes-text">${escapeHTML(item.notes || '')}</td>
+          <td>
+            <div class="row-actions">
+              <button class="btn-sm" onclick="editItem('${item.id}')">Edit</button>
+              <button class="btn-sm danger-outline" onclick="deleteItem('${item.id}')">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderAll() {
+    const items = getItems();
+    updateKPIs(items);
+    renderTable();
+  }
+
+  function syncCostHint() {
+    const cycle = document.getElementById('billingCycle').value;
+    const label = document.getElementById('costLabel');
+    if (cycle === 'Monthly') {
+      label.textContent = 'Monthly Billed Amount ($) *';
+    } else if (cycle === 'Annual') {
+      label.textContent = 'Annual Billed Amount ($) *';
+    } else {
+      label.textContent = 'Post-Trial Annual Cost ($) *';
+    }
+  }
+
+  function handleFormSubmit(event) {
+    event.preventDefault();
+    const editId = document.getElementById('editId').value;
+    const entry = {
+      id: editId || 'sub-' + Date.now(),
+      serviceName: document.getElementById('serviceName').value.trim(),
+      category: document.getElementById('category').value.trim(),
+      billingCycle: document.getElementById('billingCycle').value,
+      billedAmount: parseFloat(document.getElementById('costAmount').value) || 0,
+      nextBilling: document.getElementById('nextBilling').value.trim(),
+      paymentMethod: document.getElementById('paymentMethod').value.trim(),
+      cancellationProcess: document.getElementById('cancellationProcess').value.trim(),
+      lastUsed: document.getElementById('lastUsed').value.trim(),
+      status: document.getElementById('status').value,
+      notes: document.getElementById('notes').value.trim()
+    };
+
+    const items = getItems();
+    if (editId) {
+      const idx = items.findIndex(i => i.id === editId);
+      if (idx !== -1) items[idx] = entry;
+    } else {
+      items.unshift(entry);
+    }
+
+    saveItems(items);
+    resetForm();
+    if (isMobileViewport()) {
+      setPanelExpanded(false);
+    }
+  }
+
+  function editItem(id) {
+    const item = getItems().find(i => i.id === id);
+    if (!item) return;
+
+    setPanelExpanded(true);
+
+    document.getElementById('editId').value = item.id;
+    document.getElementById('serviceName').value = item.serviceName;
+    document.getElementById('category').value = item.category || '';
+    document.getElementById('billingCycle').value = item.billingCycle;
+    syncCostHint();
+    document.getElementById('costAmount').value = item.billedAmount;
+    document.getElementById('nextBilling').value = item.nextBilling || '';
+    document.getElementById('paymentMethod').value = item.paymentMethod || '';
+    document.getElementById('cancellationProcess').value = item.cancellationProcess || '';
+    document.getElementById('lastUsed').value = item.lastUsed || '';
+    document.getElementById('status').value = item.status;
+    document.getElementById('notes').value = item.notes || '';
+
+    document.getElementById('formTitle').textContent = 'Edit Subscription: ' + item.serviceName;
+    document.getElementById('submitBtn').textContent = 'Save Changes';
+    document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+    document.getElementById('serviceName').focus();
+  }
+
+  function resetForm() {
+    document.getElementById('subForm').reset();
+    document.getElementById('editId').value = '';
+    document.getElementById('formTitle').textContent = 'Add Subscription';
+    document.getElementById('submitBtn').textContent = 'Add to Register';
+    document.getElementById('cancelEditBtn').style.display = 'none';
+    syncCostHint();
+  }
+
+  function deleteItem(id) {
+    if (!confirm('Remove this subscription from your register?')) return;
+    const updated = getItems().filter(i => i.id !== id);
+    saveItems(updated);
+    if (document.getElementById('editId').value === id) {
+      resetForm();
+    }
+  }
+
+  function setFilter(filterVal, btn) {
+    currentFilter = filterVal;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderTable();
+  }
+
+  function exportCSV() {
+    const items = getItems();
+    const headers = [
+      'Service Name', 'Category', 'Billing Cycle', 'Monthly Cost', 'Annual Cost',
+      'Next Billing Date', 'Payment Method', 'Cancellation Process', 'Last Used',
+      'Status / Decision', 'Notes & Retention Strategy'
+    ];
+    const rows = items.map(item => {
+      const { monthly, annual } = computeMonthlyAndAnnual(item);
+      return [
+        item.serviceName,
+        item.category,
+        item.billingCycle,
+        monthly.toFixed(2),
+        annual.toFixed(2),
+        item.nextBilling,
+        item.paymentMethod,
+        item.cancellationProcess,
+        item.lastUsed,
+        item.status,
+        item.notes
+      ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(',');
+    });
+
+    const csvContent = [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'subscription-register-' + new Date().toISOString().slice(0, 10) + '.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importCSV(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const text = e.target.result;
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return;
+
+      const imported = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCSVLine(lines[i]);
+        if (!cols[0] || cols[0].startsWith('TOTAL') || cols[0].startsWith('POTENTIAL')) continue;
+        const cycle = (cols[2] || 'Monthly').includes('Annual') ? 'Annual' : ((cols[2] || '').includes('Trial') ? 'Trial' : 'Monthly');
+        const monthlyVal = parseFloat(cols[3]) || 0;
+        const annualVal = parseFloat(cols[4]) || 0;
+        const billedAmount = cycle === 'Monthly' ? monthlyVal : (annualVal || monthlyVal * 12);
+
+        imported.push({
+          id: 'imp-' + Date.now() + '-' + i,
+          serviceName: cols[0],
+          category: cols[1] || '',
+          billingCycle: cycle,
+          billedAmount: billedAmount,
+          nextBilling: cols[5] || '',
+          paymentMethod: cols[6] || '',
+          cancellationProcess: cols[7] || '',
+          lastUsed: cols[8] || '',
+          status: cols[9] || 'Keep - Active',
+          notes: cols[10] || ''
+        });
+      }
+
+      if (imported.length > 0) {
+        const existing = getItems();
+        saveItems([...imported, ...existing]);
+        alert(`Imported ${imported.length} subscription(s).`);
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file);
+  }
+
+  function parseCSVLine(line) {
+    const result = [];
+    let current = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (inQuotes) {
+        if (ch === '"' && line[i + 1] === '"') {
+          current += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          current += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          result.push(current);
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+    }
+    result.push(current);
+    return result;
+  }
+
+  init();
+</script>
+</body>
+</html>
