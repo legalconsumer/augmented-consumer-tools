@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tools for The Augmented Consumer — Substack</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --brand-accent: #ff6719;
+    --brand-bg: #fff7ed;
+    --brand-border: #fed7aa;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 6px 16px rgba(15,23,42,0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 32px 18px 72px;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .brand-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--brand-bg);
+    border: 1px solid var(--brand-border);
+    color: #9a3412;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .brand-banner:hover {
+    background: #ffedd5;
+    border-color: #fdba74;
+  }
+
+  .brand-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand-accent);
+    display: inline-block;
+  }
+
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+  }
+
+  header.hero h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-top: 12px;
+    line-height: 1.2;
+  }
+
+  .hero-lead {
+    font-size: 1.05rem;
+    color: var(--text);
+    font-weight: 500;
+    margin-top: 10px;
+    max-width: 74ch;
+  }
+
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    margin-top: 8px;
+    max-width: 72ch;
+  }
+
+  .hero-links {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  a.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+  }
+
+  a.btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  a.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: background-color 0.15s ease;
+  }
+
+  a.btn-secondary:hover {
+    background: #f1f5f9;
+  }
+
+  .section-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .tool-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .chapter-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+  }
+
+  .status-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  .status-pill.upcoming {
+    background: #f1f5f9;
+    color: var(--text-muted);
+  }
+
+  .tool-card h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .tool-card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  .tool-link:hover {
+    text-decoration: underline;
+  }
+
+  .privacy-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    font-size: 0.9rem;
+    color: #1e3a8a;
+    margin-bottom: 28px;
+  }
+
+  .privacy-box strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+  }
+
+  footer.site-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  footer.site-footer a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  footer.site-footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <a class="brand-banner" href="https://legalconsumer.substack.com/p/toc-the-augmented-consumer-how-ai?r=57gb69" target="_blank" rel="noopener noreferrer">
+      <span class="brand-dot"></span>
+      <span>THE AUGMENTED CONSUMER &bull; SUBSTACK &nearr;</span>
+    </a>
+    <h1>Tools for <em>The Augmented Consumer</em></h1>
+    <p class="hero-lead">This is the home page for tools for the book <em>The Augmented Consumer</em> on Substack.</p>
+    <p class="hero-sub">Each standalone web app puts the chapter&rsquo;s consumer-protection workflow into a practical, local-first tool you can run right in your browser or save offline.</p>
+    <div class="hero-links">
+      <a class="btn-primary" href="./subscription-tracker-v5.html">Open Chapter 10 Subscription Tracker &rarr;</a>
+      <a class="btn-secondary" href="https://legalconsumer.substack.com/p/toc-the-augmented-consumer-how-ai?r=57gb69" target="_blank" rel="noopener noreferrer">Read Table of Contents on Substack &nearr;</a>
+    </div>
+  </header>
+
+  <h2 class="section-heading">Available Companion Tools</h2>
+  <section class="tools-grid">
+    <article class="tool-card">
+      <div>
+        <div class="tool-meta">
+          <span class="chapter-tag">Chapter 10 &bull; The Subscription Trap</span>
+          <span class="status-pill">Available Now</span>
+        </div>
+        <h2>Subscription Register &amp; Audit Tool</h2>
+        <p>Track recurring charges, standardize monthly and annual costs, calculate potential cancellation savings, sort columns A&ndash;Z or Z&ndash;A, and export or import CSV backups.</p>
+      </div>
+      <div>
+        <a class="tool-link" href="./subscription-tracker-v5.html">Launch Subscription Tracker (v5) &rarr;</a>
+      </div>
+    </article>
+
+    <article class="tool-card">
+      <div>
+        <div class="tool-meta">
+          <span class="chapter-tag">More Chapters Coming</span>
+          <span class="status-pill upcoming">In Progress</span>
+        </div>
+        <h2>More Consumer Tools</h2>
+        <p>Additional companion tools based on chapters of <em>The Augmented Consumer</em> on Substack will be added here as they are published.</p>
+      </div>
+      <div>
+        <a class="tool-link" href="https://legalconsumer.substack.com/p/toc-the-augmented-consumer-how-ai?r=57gb69" target="_blank" rel="noopener noreferrer">Browse Book Table of Contents &nearr;</a>
+      </div>
+    </article>
+  </section>
+
+  <aside class="privacy-box">
+    <strong>Local-First &amp; Private by Design</strong>
+    All data entered into these tools is stored locally in your own browser&rsquo;s storage&mdash;nothing is sent to a server or shared with third parties. You can also use each tool&rsquo;s CSV export or offline HTML download button to keep your own local copy.
+  </aside>
+
+  <footer class="site-footer">
+    <div>Home page for tools from <a href="https://legalconsumer.substack.com/p/toc-the-augmented-consumer-how-ai?r=57gb69" target="_blank" rel="noopener noreferrer"><em>The Augmented Consumer</em> on Substack</a>.</div>
+    <div>Keep <code>index.html</code> and <code>subscription-tracker-v5.html</code> in the same folder.</div>
+  </footer>
+</div>
+</body>
+</html>
